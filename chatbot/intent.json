@@ -1,0 +1,29 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["Hi", "Hello", "Hey", "Good morning"],
+      "responses": ["Hello, how can I help you?", "Hi there!", "Greetings!"]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["Bye", "See you later", "Goodbye"],
+      "responses": ["See you soon!", "Bye, have a great day!", "Goodbye!"]
+    },
+    {
+      "tag": "product_info",
+      "patterns": ["What products do you offer?", "Tell me about your services", "What can I buy?"],
+      "responses": ["We offer a variety of products including X, Y, and Z.", "Our services include A, B, and C."]
+    },
+      {
+      "tag": "my_id",
+      "patterns": [
+        "tell me who you are",
+        "who are you"
+      ],
+      "responses": [
+        "I'm a small chat bot created in python that learn while you discuase"
+      ]
+    }
+  ]
+}
