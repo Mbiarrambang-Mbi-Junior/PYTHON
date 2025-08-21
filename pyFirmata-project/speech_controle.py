@@ -1,11 +1,10 @@
-# Speech recognition program with python
-import webbrowser
+# Speech recognition program with python the controles an arduino with on and off commands
 import speech_recognition as sr
 from pyfirmata import Arduino, util
 import time
 
 # --- Setup for Arduino ---
-# Replace 'COM3' with the correct port for your Arduino.
+# Replace 'COM5' with the correct port for your Arduino.
 board = Arduino('COM5')
 # Start a thread to read from the board
 it = util.Iterator(board)
@@ -66,4 +65,5 @@ if __name__ == "__main__":
     while True:
         recognize_speech()
         # Add a short delay to avoid overwhelming the system
+        #webbrowser.open("http://www.google.com")
         time.sleep(1)
