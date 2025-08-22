@@ -1,13 +1,14 @@
 import ollama
 import speech_recognition as sr
 from pyfirmata import Arduino
+import time
 
 # --- Ollama Setup ---
 model = "gemma:2b"
 
 # --- Arduino Setup ---
 # Replace 'COM3' with your Arduino's port
-board = Arduino('COM3')
+board = Arduino('COM5')
 led_pin = board.get_pin('d:13:o')
 print("Board connected. Ready to control the LED.")
 
@@ -33,18 +34,17 @@ def process_prompt_with_gemma(prompt):
     """Uses the local Gemma model to identify the user's intent."""
     if not prompt:
         return ""
-    
-    # Use Ollama to send a prompt to the local Gemma model
+
     stream = ollama.chat(
         model=model,
         messages=[{'role': 'user', 'content': f"Analyze this prompt and respond only with either 'on' or 'off'.\nPrompt: {prompt}"}],
         stream=True,
     )
-
+    
     response_text = ""
     for chunk in stream:
         response_text += chunk['message']['content']
-        
+
     return response_text.strip().lower()
 
 def send_command_to_arduino(command):

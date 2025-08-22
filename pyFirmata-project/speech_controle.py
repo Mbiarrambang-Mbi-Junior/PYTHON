@@ -4,13 +4,15 @@ from pyfirmata import Arduino, util
 import time
 
 # --- Setup for Arduino ---
-# Replace 'COM5' with the correct port for your Arduino.
+
+
+# Replace 'COM5' with wath you have either mac or windows
 board = Arduino('COM5')
 # Start a thread to read from the board
 it = util.Iterator(board)
 it.start()
-# Get a reference to the onboard LED pin (pin 13)
-led_pin = board.get_pin('d:13:o')
+# Get a reference to the onboard LED pin (pin 13) with an initial state of off
+led_pin = board.get_pin('d:13:o').write(0)
 
 # Create an instance of the recognizer
 r = sr.Recognizer()
