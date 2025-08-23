@@ -1,6 +1,6 @@
 import pyfirmata
 
-comport='COM3'
+comport='COM5'
 
 board=pyfirmata.Arduino(comport)
 

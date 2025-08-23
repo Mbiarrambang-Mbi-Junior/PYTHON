@@ -1,4 +1,5 @@
 import cv2
+import mediapy as mp
 import controller as cnt
 from cvzone.HandTrackingModule import HandDetector
 
