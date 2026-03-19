@@ -26,7 +26,7 @@ def get_response(tag: str, intents: list) -> str:
     return "I'm sorry, I don't know the answer to that." # Should not happen if tag is valid
 
 def chat():
-    knowledge_base = load_knowledge_base('intent.json')
+    knowledge_base = load_knowledge_base('intents.json')
 
     while True:
         user_input = input("You: ")
